@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إبراهيم فارس حسين | مصور فوتوغرافي</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        artPurple: '#C4B5FD', // بنفسجي فاتح
+                        artPurpleSoft: '#DDD6FE',
+                        artPurpleDark: '#8B5CF6',
+                        artYellow: '#FACC15', // أصفر زاهي
+                        artBlack: '#0F0F0F',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FFFFFF;
+            color: #0F0F0F;
+            overflow-x: hidden;
+        }
+        /* تأثير التخطيط الفني تحت النصوص */
+        .yellow-underline {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .yellow-underline::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: -4px;
+            left: -4px;
+            height: 14px;
+            background-color: #FACC15;
+            z-index: -1;
+            transform: rotate(-1.2deg);
+            border-radius: 9999px;
+        }
+        /* حركات ظهور العناصر عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* حركة طفو خفيفة للأشكال الهندسية */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        /* إخفاء شريط التمرير في بعض العناصر */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-artBlack selection:bg-artYellow selection:text-artBlack">
+
+    <!-- شريط التنقل العلوي -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- الشعار -->
+            <a href="#hero" class="text-2xl font-black tracking-tight flex items-center gap-2 group">
+                <span class="w-10 h-10 rounded-full bg-artBlack text-white flex items-center justify-center text-sm group-hover:bg-artPurpleDark transition-colors">IF</span>
+                <span>إبراهيم<span class="text-artPurpleDark">.</span></span>
+            </a>
+
+            <!-- روابط سطح المكتب -->
+            <nav class="hidden md:flex items-center gap-8 font-bold text-sm">
+                <a href="#portfolio" class="hover:text-artPurpleDark transition-colors">أعمالي</a>
+                <a href="#about" class="hover:text-artPurpleDark transition-colors">عني</a>
+                <a href="#skills" class="hover:text-artPurpleDark transition-colors">المهارات</a>
+                <a href="#experience" class="hover:text-artPurpleDark transition-colors">الخبرات</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-artBlack text-white hover:bg-artYellow hover:text-artBlack transition-all shadow-sm">تواصل معي</a>
+            </nav>
+
+            <!-- زر القائمة للموبايل -->
+            <button id="menuBtn" aria-label="فتح القائمة" class="md:hidden w-11 h-11 rounded-2xl bg-neutral-100 flex items-center justify-center text-xl hover:bg-artYellow transition-colors">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-neutral-200 px-6 py-5 shadow-lg">
+            <div class="flex flex-col gap-4 font-bold text-base">
+                <a href="#portfolio" class="mobile-link py-2 hover:text-artPurpleDark">أعمالي</a>
+                <a href="#about" class="mobile-link py-2 hover:text-artPurpleDark">عني</a>
+                <a href="#skills" class="mobile-link py-2 hover:text-artPurpleDark">المهارات</a>
+                <a href="#experience" class="mobile-link py-2 hover:text-artPurpleDark">الخبرات</a>
+                <a href="#contact" class="mobile-link mt-2 py-3 text-center rounded-full bg-artBlack text-white">تواصل معي</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- النصوص والـ CTA -->
+                <div class="lg:col-span-6 z-10 text-center lg:text-right order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-artPurple/30 text-artBlack font-bold text-sm mb-6 border border-artPurple/50">
+                        <span class="w-2.5 h-2.5 rounded-full bg-artPurpleDark animate-pulse"></span>
+                        متاح لحجوزات التصوير 2026
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl xl:text-7xl font-black leading-tight mb-5">
+                        <span class="block">إبراهيم</span>
+                        <span class="yellow-underline">فارس حسين</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-bold text-neutral-600 mb-4 flex flex-wrap justify-center lg:justify-start items-center gap-2">
+                        <span>مصور فوتوغرافي</span>
+                        <span class="text-artPurpleDark">•</span>
+                        <span>راوي قصص بصرية</span>
+                        <span class="text-artPurpleDark">•</span>
+                        <span>فنان ضوء</span>
+                    </p>
+
+                    <p class="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                        أحوّل اللحظات العابرة إلى لوحات فنية خالدة. متخصص في تصوير البورتريه، الأعراس، العمارة، والمنتجات برؤية بصرية جريئة ولمسة سينمائية.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start items-center gap-4">
+                        <a href="#portfolio" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-artBlack text-white font-bold text-base hover:bg-artPurpleDark hover:scale-105 transition-all shadow-lg shadow-black/15">
+                            <span>شاهد أعمالي</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-artYellow text-artBlack font-bold text-base hover:brightness-95 transition-all border-2 border-artBlack">
+                            <span>تواصل معي</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- الصورة الشخصية / البانر الفني مع الأشكال الهندسية الإبداعية -->
+                <div class="lg:col-span-6 relative flex justify-center items-center order-1 lg:order-2">
+                    <div class="relative w-full max-w-xl">
+                        <!-- قوس بنفسجي فاتح في الخلفية -->
+                        <div class="absolute -top-4 -right-4 w-48 h-48 sm:w-64 sm:h-64 bg-artPurpleSoft/80 rounded-full blur-2xl -z-10"></div>
+                        <!-- دائرة صفراء علوية -->
+                        <div class="absolute -top-6 left-2 w-20 h-20 sm:w-28 sm:h-28 bg-artYellow rounded-full -z-10 animate-float"></div>
+                        <!-- دائرة صفراء سفلية -->
+                        <div class="absolute -bottom-5 -right-5 w-24 h-24 sm:w-32 sm:h-32 bg-artYellow/90 rounded-full -z-10"></div>
+
+                        <!-- إطار الصورة البانورية المتجاوب -->
+                        <!-- ملاحظة: عند استضافة الموقع محلياً، ضع ملف الصورة بجانب index.html باسم 5d1ee19e.jpeg أو hero-banner.jpg -->
+                        <div class="relative w-full rounded-[2rem] overflow-hidden border-2 border-artBlack/10 shadow-[0_20px_50px_rgba(196,181,253,0.45)] bg-white group transition-all duration-500 hover:shadow-[0_25px_60px_rgba(250,204,21,0.35)] hover:-translate-y-1">
+                            <img 
+                                id="heroBannerImg"
+                                src="5d1ee19e.jpeg" 
+                                alt="بانر المصور الفوتوغرافي إبراهيم فارس حسين" 
+                                class="w-full h-auto block object-cover object-center rounded-[2rem] group-hover:scale-105 transition-transform duration-700 ease-out"
+                                onerror="handleHeroImageError(this)"
+                            >
+                            <!-- بديل SVG فني أنيق يظهر تلقائياً إذا تعذر تحميل الملف المحلي في بيئة المعاينة -->
+                            <div id="heroBannerFallback" class="hidden w-full aspect-[16/9] bg-gradient-to-br from-white via-[#DDD6FE]/40 to-[#FACC15]/30 flex flex-col items-center justify-center p-6 text-center rounded-[2rem]">
+                                <svg viewBox="0 0 640 360" class="w-full h-full max-h-72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="إبراهيم فارس حسين - مصور فوتوغرافي">
+                                    <!-- أشكال هندسية خلفية -->
+                                    <circle cx="520" cy="95" r="78" fill="#FACC15" opacity="0.9"/>
+                                    <circle cx="130" cy="270" r="95" fill="#C4B5FD" opacity="0.55"/>
+                                    <circle cx="480" cy="250" r="46" fill="#DDD6FE" opacity="0.8"/>
+                                    <!-- أيقونة كاميرا فنية -->
+                                    <g transform="translate(245, 78)">
+                                        <rect x="0" y="28" width="150" height="100" rx="22" fill="#0F0F0F"/>
+                                        <path d="M42 28 L56 8 L94 8 L108 28 Z" fill="#0F0F0F"/>
+                                        <circle cx="75" cy="78" r="34" fill="#FFFFFF"/>
+                                        <circle cx="75" cy="78" r="24" fill="#C4B5FD"/>
+                                        <circle cx="75" cy="78" r="12" fill="#0F0F0F"/>
+                                        <circle cx="122" cy="50" r="7" fill="#FACC15"/>
+                                    </g>
+                                    <!-- النصوص التعريفية -->
+                                    <text x="320" y="252" text-anchor="middle" fill="#0F0F0F" font-family="Cairo, sans-serif" font-size="30" font-weight="900">إبراهيم فارس حسين</text>
+                                    <rect x="215" y="266" width="210" height="6" rx="3" fill="#FACC15"/>
+                                    <text x="320" y="300" text-anchor="middle" fill="#525252" font-family="Cairo, sans-serif" font-size="16" font-weight="700">مصور فوتوغرافي • سرد بصري</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة عائمة صغيرة -->
+                        <div class="absolute -bottom-5 left-4 sm:left-6 bg-white border-2 border-artBlack rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-3 z-20">
+                            <div class="w-9 h-9 rounded-full bg-artYellow flex items-center justify-center text-artBlack font-black border border-artBlack">
+                                <i class="fa-solid fa-camera-retro text-sm"></i>
+                            </div>
+                            <div class="text-right leading-tight">
+                                <div class="font-black text-sm">+8 سنوات</div>
+                                <div class="text-[11px] text-neutral-500 font-bold">خبرة احترافية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط إحصائيات سريع -->
+    <section class="bg-artBlack text-white py-10 reveal">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-artYellow mb-1">+240</div>
+                <div class="text-sm sm:text-base font-medium text-neutral-300">جلسة تصوير مكتملة</div>
+            </div>
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-artPurple mb-1">+120</div>
+                <div class="text-sm sm:text-base font-medium text-neutral-300">عميل سعيد</div>
+            </div>
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-artYellow mb-1">15</div>
+                <div class="text-sm sm:text-base font-medium text-neutral-300">معرض ومسابقة</div>
+            </div>
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-artPurple mb-1">+8</div>
+                <div class="text-sm sm:text-base font-medium text-neutral-300">سنوات من الشغف</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الأعمال (Visual Project Grid) -->
+    <section id="portfolio" class="py-20 md:py-28 bg-neutral-50/70">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-artYellow text-artBlack font-bold text-xs mb-3 border border-artBlack">معرض الأعمال</span>
+                    <h2 class="text-3xl sm:text-5xl font-black">مختارات من <span class="yellow-underline">عدستي</span></h2>
+                </div>
+
+                <!-- أزرار الفلترة -->
+                <div id="filterButtons" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-artBlack text-white border-2 border-artBlack transition-all">الكل</button>
+                    <button data-filter="portrait" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-artBlack border-2 border-artBlack hover:bg-artPurple/40 transition-all">بورتريه</button>
+                    <button data-filter="wedding" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-artBlack border-2 border-artBlack hover:bg-artPurple/40 transition-all">أعراس</button>
+                    <button data-filter="architecture" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-artBlack border-2 border-artBlack hover:bg-artPurple/40 transition-all">معماري</button>
+                    <button data-filter="product" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-artBlack border-2 border-artBlack hover:bg-artPurple/40 transition-all">منتجات</button>
+                </div>
+            </div>
+
+            <!-- شبكة الصور البصرية -->
+            <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- سيتم توليد البطاقات ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن المصور (About) -->
+    <section id="about" class="py-20 md:py-28 relative overflow-hidden">
+        <div class="absolute top-20 left-0 w-40 h-40 bg-artPurple/30 rounded-full blur-2xl -z-10"></div>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden border-4 border-artBlack shadow-[10px_10px_0px_0px_#C4B5FD]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&w=900&q=80" 
+                            alt="كواليس التصوير" 
+                            class="w-full h-[400px] sm:h-[460px] object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x700/C4B5FD/0F0F0F?text=Photography';"
+                        >
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-artPurple/40 text-artBlack font-bold text-xs mb-3 border border-artBlack">عن المصور</span>
+                    <h2 class="text-3xl sm:text-5xl font-black mb-6 leading-tight">أرى العالم من خلال <span class="yellow-underline">الضوء والظل</span></h2>
+                    <p class="text-neutral-600 text-lg leading-relaxed mb-5">
+                        أنا <strong>إبراهيم فارس حسين</strong>، مصور فوتوغرافي شغوف بالتفاصيل الصغيرة التي تصنع الفارق الكبير. بدأت رحلتي مع الكاميرا منذ أكثر من 8 سنوات، ومنذ ذلك الحين وأنا أسعى لابتكار صور لا تُكتفى بمشاهدتها، بل يُشعر بها.
+                    </p>
+                    <p class="text-neutral-600 text-lg leading-relaxed mb-8">
+                        أجمع في أسلوبي بين التكوين الفني الجريء والألوان المدروسة، سواء كنت ألتقط مشاعر يوم زفاف لا يُنسى، أو أبني هوية بصرية لعلامة تجارية من خلال تصوير المنتجات والعمارة.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-neutral-50 border-2 border-artBlack flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-artYellow flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <div>
+                                <div class="font-black text-base">رؤية فنية فريدة</div>
+                                <div class="text-sm text-neutral-500">زوايا وتكوينات غير تقليدية</div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-neutral-50 border-2 border-artBlack flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-artPurple flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <div class="font-black text-base">معالجة لونية سينمائية</div>
+                                <div class="text-sm text-neutral-500">تعديل احترافي يحفظ الطبيعية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات (Skills) -->
+    <section id="skills" class="py-20 md:py-24 bg-artPurple/20 border-y-2 border-artBlack">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-artYellow text-artBlack font-bold text-xs mb-3 border border-artBlack">المهارات والأدوات</span>
+                <h2 class="text-3xl sm:text-5xl font-black">ما الذي أتقنه خلف <span class="yellow-underline">الكاميرا</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- مهارة 1 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-artYellow border-2 border-artBlack flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-2">تصوير البورتريه</h3>
+                    <p class="text-neutral-600 text-sm leading-relaxed mb-4">إبراز الشخصية والملامح باستخدام الإضاءة الطبيعية أو إضاءة الاستوديو الاحترافية.</p>
+                    <div class="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-artBlack h-full rounded-full" style="width: 96%"></div>
+                    </div>
+                </div>
+
+                <!-- مهارة 2 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-artPurple border-2 border-artBlack flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-rings-wedding fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-2">تغطية الأعراس والمناسبات</h3>
+                    <p class="text-neutral-600 text-sm leading-relaxed mb-4">توثيق اللحظات العفوية والمشاعر الصادقة بأسلوب قصصي دافئ وراقٍ.</p>
+                    <div class="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-artBlack h-full rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+
+                <!-- مهارة 3 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-artYellow border-2 border-artBlack flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-2">التصوير المعماري والداخلي</h3>
+                    <p class="text-neutral-600 text-sm leading-relaxed mb-4">إظهار الخطوط الهندسية والأبعاد المكانية بدقة وتوازن لوني مثالي.</p>
+                    <div class="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-artBlack h-full rounded-full" style="width: 88%"></div>
+                    </div>
+                </div>
+
+                <!-- مهارة 4 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-artPurple border-2 border-artBlack flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-2">تصوير المنتجات والإعلانات</h3>
+                    <p class="text-neutral-600 text-sm leading-relaxed mb-4">ابتكار مشاهد تجارية جذابة ترفع من قيمة العلامة التجارية وتزيد المبيعات.</p>
+                    <div class="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-artBlack h-full rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <!-- مهارة 5 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-artYellow border-2 border-artBlack flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-2">Lightroom & Color Grading</h3>
+                    <p class="text-neutral-600 text-sm leading-relaxed mb-4">بناء لوحات لونية خاصة وتوحيد الهوية البصرية لمجموعات الصور الكاملة.</p>
+                    <div class="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-artBlack h-full rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <!-- مهارة 6 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-artPurple border-2 border-artBlack flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-2">Photoshop Retouching</h3>
+                    <p class="text-neutral-600 text-sm leading-relaxed mb-4">التنقيح الاحترافي للبشرة وإزالة العناصر المشتتة مع الحفاظ على الملمس الطبيعي.</p>
+                    <div class="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-artBlack h-full rounded-full" style="width: 91%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخبرات (Experience) -->
+    <section id="experience" class="py-20 md:py-28">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+            <div class="text-center mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-artPurple/40 text-artBlack font-bold text-xs mb-3 border border-artBlack">المسيرة المهنية</span>
+                <h2 class="text-3xl sm:text-5xl font-black">محطات من <span class="yellow-underline">الخبرة</span></h2>
+            </div>
+
+            <div class="relative border-r-4 border-artBlack pr-8 space-y-10">
+                <!-- خبرة 1 -->
+                <div class="relative">
+                    <span class="absolute -right-[42px] top-1 w-6 h-6 rounded-full bg-artYellow border-4 border-artBlack"></span>
+                    <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#C4B5FD]">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-black">مصور فوتوغرافي مستقل (Freelance)</h3>
+                            <span class="px-3 py-1 rounded-full bg-artYellow text-xs font-bold border border-artBlack">2021 - الحاضر</span>
+                        </div>
+                        <div class="text-artPurpleDark font-bold text-sm mb-3">استوديو إبراهيم فارس حسين</div>
+                        <p class="text-neutral-600 text-sm leading-relaxed">قيادة جلسات تصوير البورتريه والأعراس والمنتجات لعشرات العلامات التجارية والأفراد، مع الإشراف الكامل على الإخراج الفني والمعالجة اللونية.</p>
+                    </div>
+                </div>
+
+                <!-- خبرة 2 -->
+                <div class="relative">
+                    <span class="absolute -right-[42px] top-1 w-6 h-6 rounded-full bg-artPurple border-4 border-artBlack"></span>
+                    <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#FDE047]">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-black">مصور إعلانات ومنتجات رئيسي</h3>
+                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-xs font-bold border border-artBlack">2019 - 2021</span>
+                        </div>
+                        <div class="text-artPurpleDark font-bold text-sm mb-3">وكالة رؤية إبداعية للدعاية والإعلان</div>
+                        <p class="text-neutral-600 text-sm leading-relaxed">تنفيذ الحملات البصرية للمنتجات التجارية والمطاعم، وإدارة إضاءة الاستوديو وتجهيز المشاهد بما يتماشى مع هوية كل عميل.</p>
+                    </div>
+                </div>
+
+                <!-- خبرة 3 -->
+                <div class="relative">
+                    <span class="absolute -right-[42px] top-1 w-6 h-6 rounded-full bg-artYellow border-4 border-artBlack"></span>
+                    <div class="bg-white p-6 rounded-3xl border-2 border-artBlack shadow-[6px_6px_0px_0px_#C4B5FD]">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-black">مصور فعاليات ومساعد إضاءة</h3>
+                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-xs font-bold border border-artBlack">2017 - 2019</span>
+                        </div>
+                        <div class="text-artPurpleDark font-bold text-sm mb-3">مؤسسة لحظة للإنتاج الفني</div>
+                        <p class="text-neutral-600 text-sm leading-relaxed">تغطية الفعاليات الثقافية والمؤتمرات والعمل مع فريق من المصورين المحترفين لتطوير مهارات الإضاءة والتكوين السريع.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل (Contact) -->
+    <section id="contact" class="py-20 md:py-28 bg-artBlack text-white relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-artPurple/25 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -right-20 w-72 h-72 bg-artYellow/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- معلومات التواصل -->
+                <div class="lg:col-span-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-artYellow text-artBlack font-bold text-xs mb-4">لنصنع إبداعاً معاً</span>
+                    <h2 class="text-3xl sm:text-5xl font-black mb-5 leading-tight">هل لديك فكرة؟ <br><span class="text-artPurple">لنتحدث عنها!</span></h2>
+                    <p class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-8">
+                        سواء كنت تبحث عن توثيق مناسبة خاصة، أو جلسة بورتريه مميزة، أو تصوير منتجاتك بأسلوب احترافي، يسعدني التواصل معك.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-artYellow text-artBlack flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-neutral-400">البريد الإلكتروني</div>
+                                <div class="font-bold">ibrahim@fares-photo.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-artPurple text-artBlack flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-neutral-400">رقم الهاتف / واتساب</div>
+                                <div class="font-bold" dir="ltr">+963 900 000 000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أيقونات التواصل الاجتماعي -->
+                    <div class="flex items-center gap-3 mt-8">
+                        <a href="#" aria-label="إنستغرام" class="w-11 h-11 rounded-full bg-white/10 hover:bg-artYellow hover:text-artBlack flex items-center justify-center transition-all text-lg">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="بيهانس" class="w-11 h-11 rounded-full bg-white/10 hover:bg-artPurple hover:text-artBlack flex items-center justify-center transition-all text-lg">
+                            <i class="fa-brands fa-behance"></i>
+                        </a>
+                        <a href="#" aria-label="فيسبوك" class="w-11 h-11 rounded-full bg-white/10 hover:bg-artYellow hover:text-artBlack flex items-center justify-center transition-all text-lg">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- نموذج التواصل التفاعلي -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" class="bg-white text-artBlack p-6 sm:p-8 rounded-3xl border-4 border-artYellow shadow-2xl space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-bold mb-2">الاسم الكامل</label>
+                                <input id="name" type="text" required placeholder="مثال: أحمد علي" class="w-full px-4 py-3 rounded-xl bg-neutral-100 border-2 border-transparent focus:border-artBlack focus:bg-white outline-none transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+                                <input id="email" type="email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-neutral-100 border-2 border-transparent focus:border-artBlack focus:bg-white outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-sm font-bold mb-2">نوع جلسة التصوير</label>
+                            <select id="service" class="w-full px-4 py-3 rounded-xl bg-neutral-100 border-2 border-transparent focus:border-artBlack focus:bg-white outline-none transition-all">
+                                <option>تصوير بورتريه</option>
+                                <option>تغطية أعراس ومناسبات</option>
+                                <option>تصوير معماري وداخلي</option>
+                                <option>تصوير منتجات وإعلانات</option>
+                                <option>استفسار عام</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold mb-2">تفاصيل المشروع أو الرسالة</label>
+                            <textarea id="message" rows="4" required placeholder="أخبرني أكثر عن فكرتك أو موعد الجلسة المطلوب..." class="w-full px-4 py-3 rounded-xl bg-neutral-100 border-2 border-transparent focus:border-artBlack focus:bg-white outline-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-artBlack text-white font-black text-base hover:bg-artPurpleDark transition-all flex items-center justify-center gap-2">
+                            <span>إرسال الرسالة</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                        <!-- صندوق رسالة النجاح (بديل عن alert) -->
+                        <div id="formFeedback" class="hidden p-4 rounded-xl bg-green-100 border-2 border-green-500 text-green-800 font-bold text-sm text-center">
+                            شكراً لك! تم استلام رسالتك بنجاح وسيتواصل معك إبراهيم فارس حسين قريباً.
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-artBlack text-neutral-400 border-t border-white/10 py-6 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-5">
+            جميع الحقوق محفوظة &copy; <span id="year">2026</span> — <span class="text-white font-bold">إبراهيم فارس حسين</span> للتصوير الفوتوغرافي.
+        </div>
+    </footer>
+
+    <!-- نافذة معاينة الصور (Lightbox Modal) -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <button id="closeLightbox" aria-label="إغلاق المعاينة" class="absolute top-5 left-5 w-12 h-12 rounded-full bg-white text-artBlack hover:bg-artYellow flex items-center justify-center text-xl transition-colors z-10">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden border-4 border-artYellow shadow-2xl">
+            <div class="relative bg-neutral-900 max-h-[70vh] flex items-center justify-center overflow-hidden">
+                <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain">
+            </div>
+            <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 id="lightboxTitle" class="text-xl font-black text-artBlack"></h3>
+                    <p id="lightboxDesc" class="text-sm text-neutral-600 mt-1"></p>
+                </div>
+                <span id="lightboxCategory" class="px-4 py-1.5 rounded-full bg-artPurple/40 text-artBlack text-xs font-bold border border-artBlack"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // معالجة بدائل صورة البانر في حال عدم توفر الملف المحلي داخل بيئة المعاينة
+        const heroFallbacks = ['hero-banner.jpg', 'watermarked_img_566646757994671589.jpg'];
+        let heroFallbackIndex = 0;
+
+        function handleHeroImageError(img) {
+            if (heroFallbackIndex < heroFallbacks.length) {
+                img.src = heroFallbacks[heroFallbackIndex];
+                heroFallbackIndex++;
+            } else {
+                img.onerror = null;
+                img.classList.add('hidden');
+                const fallbackEl = document.getElementById('heroBannerFallback');
+                if (fallbackEl) {
+                    fallbackEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        // بيانات معرض الأعمال (صور عالية الجودة من Unsplash)
+        const portfolioItems = [
+            {
+                id: 1,
+                title: "ظلال ونور في الاستوديو",
+                category: "portrait",
+                categoryLabel: "بورتريه",
+                desc: "جلسة بورتريه فنية تركز على التباين الدرامي بين الضوء والظل.",
+                img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 2,
+                title: "لحظة العمر الذهبية",
+                category: "wedding",
+                categoryLabel: "أعراس",
+                desc: "توثيق عفوي لمشاعر الفرح خلال ساعة الغروب.",
+                img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 3,
+                title: "هندسة الواجهات الحديثة",
+                category: "architecture",
+                categoryLabel: "معماري",
+                desc: "زاوية معمارية تبرز جمال الخطوط والانحناءات البيضاء.",
+                img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 4,
+                title: "أناقة العطر الفاخر",
+                category: "product",
+                categoryLabel: "منتجات",
+                desc: "تصوير إعلاني لمنتج عطري بإضاءة دافئة وتكوين بسيط.",
+                img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 5,
+                title: "ملامح بالأبيض والأسود",
+                category: "portrait",
+                categoryLabel: "بورتريه",
+                desc: "بورتريه كلاسيكي أحادي اللون يبرز التعبير الحقيقي.",
+                img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 6,
+                title: "تفاصيل الزفاف الأنيقة",
+                category: "wedding",
+                categoryLabel: "أعراس",
+                desc: "لقطة فنية تركز على التفاصيل الدقيقة للباقة والأجواء.",
+                img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        const portfolioGrid = document.getElementById('portfolioGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxDesc = document.getElementById('lightboxDesc');
+        const lightboxCategory = document.getElementById('lightboxCategory');
+        const closeLightbox = document.getElementById('closeLightbox');
+
+        // دالة عرض البطاقات حسب الفلتر
+        function renderPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? portfolioItems 
+                : portfolioItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "group relative rounded-3xl overflow-hidden bg-white border-2 border-artBlack shadow-[6px_6px_0px_0px_#0F0F0F] cursor-pointer hover:-translate-y-1.5 transition-all duration-300";
+                card.innerHTML = `
+                    <div class="aspect-[4/3] overflow-hidden bg-neutral-200">
+                        <img 
+                            src="${item.img}" 
+                            alt="${item.title}" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/C4B5FD/0F0F0F?text=${encodeURIComponent(item.categoryLabel)}';"
+                        >
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-black text-lg text-artBlack">${item.title}</h3>
+                            <p class="text-xs text-neutral-500 mt-0.5">${item.categoryLabel}</p>
+                        </div>
+                        <span class="w-10 h-10 rounded-full bg-artYellow border-2 border-artBlack flex items-center justify-center text-sm group-hover:bg-artPurple transition-colors">
+                            <i class="fa-solid fa-expand"></i>
+                        </span>
+                    </div>
+                `;
+                card.addEventListener('click', () => openLightbox(item));
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        // فتح نافذة المعاينة
+        function openLightbox(item) {
+            lightboxImg.src = item.img;
+            lightboxImg.alt = item.title;
+            lightboxTitle.textContent = item.title;
+            lightboxDesc.textContent = item.desc;
+            lightboxCategory.textContent = item.categoryLabel;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق نافذة المعاينة
+        function hideLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeLightbox.addEventListener('click', hideLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) hideLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                hideLightbox();
+            }
+        });
+
+        // تفعيل أزرار الفلترة
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-artBlack', 'text-white');
+                    b.classList.add('bg-white', 'text-artBlack');
+                });
+                btn.classList.add('bg-artBlack', 'text-white');
+                btn.classList.remove('bg-white', 'text-artBlack');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // قائمة الموبايل
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // نموذج التواصل التفاعلي
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 6000);
+        });
+
+        // حركات ظهور العناصر عند التمرير
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+
+        // تحديث السنة تلقائياً وتشغيل المعرض
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderPortfolio('all');
+    </script>
+</body>
+</html>
